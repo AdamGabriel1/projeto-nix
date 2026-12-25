@@ -31,3 +31,24 @@ sudo nixos-rebuild switch --flake .#nixos
 ```
 
 Para usar em outra máquina, troque o `hostName` em `hosts/nixos.nix`, gere um novo `hardware-configuration.nix` e ajuste o nome em `nixosConfigurations`.
+
+## 🧰 Ambientes por linguagem
+
+Dentro da pasta de um projeto:
+
+```bash
+nix flake init -t github:AdamGabriel1/projeto-nix#go
+git add flake.nix .envrc    # o Nix só enxerga arquivos no Git
+nix develop
+```
+
+| Modelo | O que traz |
+|---|---|
+| `go` | Go: go, gopls, golangci-lint, delve |
+| `rust` | Rust: cargo, rustc, clippy, rustfmt, rust-analyzer |
+| `python` | Python com uv: python3, uv, ruff |
+| `node` | Node.js com pnpm: nodejs, pnpm |
+| `dotnet` | .NET: dotnet-sdk |
+| `riscv` | C para RISC-V, com GDB e QEMU: llvmPackages.clang-unwrapped, lld, gdb, qemu |
+
+Com o [direnv](https://direnv.net), `direnv allow` abre o ambiente ao entrar na pasta. Guarde o `flake.lock` no Git: é ele que fixa as versões. No NixOS, use estes modelos; nos outros sistemas, o polyenv cobre as versões das linguagens.

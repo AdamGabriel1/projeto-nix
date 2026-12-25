@@ -13,5 +13,15 @@
         ./hosts/nixos.nix
       ];
     };
+
+    # Ambientes por linguagem: nix flake init -t github:AdamGabriel1/projeto-nix#go
+    templates = {
+      go = { path = ./templates/go; description = "Go"; };
+      rust = { path = ./templates/rust; description = "Rust"; };
+      python = { path = ./templates/python; description = "Python com uv"; };
+      node = { path = ./templates/node; description = "Node.js com pnpm"; };
+      dotnet = { path = ./templates/dotnet; description = ".NET"; };
+      riscv = { path = ./templates/riscv; description = "C para RISC-V, com GDB e QEMU"; };
+    };
   };
 }
