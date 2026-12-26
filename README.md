@@ -52,3 +52,17 @@ nix develop
 | `riscv` | C para RISC-V, com GDB e QEMU: llvmPackages.clang-unwrapped, lld, gdb, qemu |
 
 Com o [direnv](https://direnv.net), `direnv allow` abre o ambiente ao entrar na pasta. Guarde o `flake.lock` no Git: é ele que fixa as versões. No NixOS, use estes modelos; nos outros sistemas, o polyenv cobre as versões das linguagens.
+
+## 🔬 apps-lab
+
+[`apps-lab/`](apps-lab) compara o NixOS com outras distribuições, com 12 critérios e medições de CPU, RAM e temperatura.
+
+```bash
+cd apps-lab
+scripts/monitor.sh -d 600 -i 5 -o resultados/nixos-$(date +%Y%m%d)
+make check
+```
+
+## Licença
+
+MIT. Veja [LICENSE](LICENSE).

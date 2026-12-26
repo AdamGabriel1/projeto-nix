@@ -1,6 +1,6 @@
 # apps-lab
 
-Laboratório de comparação entre sistemas operacionais Linux, com foco no **NixOS**, que é configurado no repositório [projeto-nix](../projeto-nix).
+Laboratório de comparação entre sistemas operacionais Linux, com foco no **NixOS**, que é configurado no [projeto-nix](..), na raiz deste repositório.
 
 A ideia é responder, com critérios e dados medidos, uma pergunta concreta: **o NixOS vale a troca, e para quem?** Compara-se o NixOS com Debian, Ubuntu LTS, Fedora, Arch e Alpine, além de Guix System, e registram-se medições de repouso em cada um.
 
