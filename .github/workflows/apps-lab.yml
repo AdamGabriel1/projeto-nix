@@ -1,0 +1,20 @@
+name: apps-lab
+
+on:
+  push:
+    branches: [main]
+    paths: ['apps-lab/**', '.github/workflows/apps-lab.yml']
+  pull_request:
+    paths: ['apps-lab/**', '.github/workflows/apps-lab.yml']
+
+defaults:
+  run:
+    working-directory: apps-lab
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verificação dos scripts
+        run: make check
